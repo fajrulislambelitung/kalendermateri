@@ -1401,12 +1401,17 @@
       6: "Sabtu"
     };
 
+    // Jadwal Semester 1 Tahun Ajaran 2026/2027
+    // Kode guru:
+    // A MULTAZAM | B RASYIDIN | C NAQIEB | D ZAKI | E RAHIEL
+    // F FAIQ | G FALAH | H FATIMAH | I MEILISA | J ALAMANDA | K HANIF
+
     const CLASS_SCHEDULE = {
       1: { 1: "Aqidah", 2: "Fiqih", 3: "Shirah", 4: "Adab" },
       2: { 1: "Fiqih", 2: "Adab", 3: "Shirah", 4: "Hadits" },
       3: { 1: "Adab", 2: "Shirah", 3: "Hadits", 4: "Fiqih" },
-      4: { 1: "Aqidah Tasawwuf", 2: "Hadits Ahkam", 3: "Nahwu Sharaf", 4: "Shirah" },
-      5: { 1: "Aqidah Tasawwuf", 2: "Hadits Ahkam", 3: "Balaghah", 4: "Manajemen dan Bisnis" }
+      4: { 1: "Aqidah Tasawuf", 2: "Hadits Ahkam", 3: "Nahwu Sharaf", 4: "Shirah" },
+      5: { 1: "Aqidah Tasawuf", 2: "Hadits Ahkam", 3: "Balaghah", 4: "Manajemen dan Bisnis" }
     };
 
     const CLASS_TEACHERS = {
@@ -1420,27 +1425,39 @@
     const PUTRI_CLASS_SCHEDULE = {
       1: { 1: "Aqidah", 2: "Fiqih", 3: "Shirah", 4: "Adab" },
       2: { 1: "Fiqih", 2: "Adab", 3: "Hadits", 4: "Shirah" },
-      3: { 1: "Adab", 2: "Shirah", 3: "Fiqih", 4: "Hadits" }
+      3: { 1: "Adab", 2: "Shirah", 3: "Fiqih", 4: "Hadits" },
+      4: {
+        1: "Aqidah Tasawuf",
+        2: "Hadits Ahkam",
+        5: ["Nahwu Sharaf", "Shirah"]
+      }
     };
 
     const PUTRI_CLASS_TEACHERS = {
       1: { 1: "FATIMAH", 2: "ALAMANDA", 3: "MEILISA", 4: "MEILISA" },
       2: { 1: "ALAMANDA", 2: "FATIMAH", 3: "FATIMAH", 4: "ALAMANDA" },
-      3: { 1: "MEILISA", 2: "MEILISA", 3: "ALAMANDA", 4: "FATIMAH" }
+      3: { 1: "MEILISA", 2: "MEILISA", 3: "ALAMANDA", 4: "FATIMAH" },
+      4: {
+        1: "MULTAZAM",
+        2: "MULTAZAM",
+        5: ["MULTAZAM", "MULTAZAM"]
+      }
     };
 
     const EXTRA_DAILY_SUBJECTS = {
       putra: {
         1: [
-          { subject: "Bahasa Arab", teacher: "ZAKI" },
-          { subject: "Al-Qur’an", teacher: "FAIQ" }
+          { subject: "Bahasa Arab", teacher: "HANIF" },
+          { subject: "Al-Qur’an", teacher: "HANIF" }
         ],
         2: [
+          // Bahasa Arab kelas II dibina bersama oleh Rahiel dan Faiq.
           { subject: "Bahasa Arab", teacher: "RAHIEL" },
+          { subject: "Bahasa Arab", teacher: "FAIQ" },
           { subject: "Al-Qur’an", teacher: "FALAH" }
         ],
         3: [
-          { subject: "Bahasa Arab", teacher: "FAIQ" },
+          { subject: "Bahasa Arab", teacher: "ZAKI" },
           { subject: "Al-Qur’an", teacher: "FAIQ" }
         ],
         4: [
@@ -1462,6 +1479,10 @@
           { subject: "Al-Qur’an", teacher: "MEILISA" }
         ],
         3: [
+          { subject: "Bahasa Arab", teacher: "ALAMANDA" },
+          { subject: "Al-Qur’an", teacher: "ALAMANDA" }
+        ],
+        4: [
           { subject: "Bahasa Arab", teacher: "ALAMANDA" },
           { subject: "Al-Qur’an", teacher: "ALAMANDA" }
         ]
@@ -1707,7 +1728,7 @@
         return Object.keys(section.schedule).flatMap(kelas => {
           const grouped = new Map();
 
-          for (let day = 1; day <= 4; day++) {
+          for (let day = 1; day <= 5; day++) {
             getScheduledEntries(section, kelas, day).forEach(entry => {
               const groupKey = `${entry.subject}|||${entry.teacher}`;
 
@@ -1892,8 +1913,10 @@
 
       const day = dateFromKey(key).getDay();
 
-      if (day < 1 || day > 4) {
-        return ["Bukan hari Senin–Kamis"];
+      // Jadwal pembelajaran inti dapat berlangsung Senin sampai Jumat.
+      // Ahad (0) dan Sabtu (6) tetap dianggap bukan hari pembelajaran.
+      if (day < 1 || day > 5) {
+        return ["Bukan hari Senin–Jumat"];
       }
 
       const startRule = monthStartRuleBlocks(key);
